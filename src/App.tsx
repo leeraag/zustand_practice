@@ -1,7 +1,5 @@
 import "./App.css";
-import Icons from "./components/icons";
-import ValueContainer from "./components/value-container";
-import ButtonsContainer from "./components/buttons-container";
+import { ButtonsContainer, Icons, ValueContainer } from './components';
 import { useState } from "react";
 
 function App() {

@@ -1,11 +1,11 @@
 import type { FC } from "react";
 
-interface IProps {
+interface TButtonsContainerProps {
   onIncrement: () => void;
   onDecrement: () => void;
 }
 
-const ButtonsContainer: FC<IProps> = ({ onIncrement, onDecrement }) => {
+const ButtonsContainer: FC<TButtonsContainerProps> = ({ onIncrement, onDecrement }) => {
   return (
     <div className="card">
       <button onClick={onIncrement}>Увеличить число</button>
@@ -14,4 +14,4 @@ const ButtonsContainer: FC<IProps> = ({ onIncrement, onDecrement }) => {
   );
 };
 
-export default ButtonsContainer;
+export { ButtonsContainer };

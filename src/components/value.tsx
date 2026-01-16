@@ -1,11 +1,11 @@
 import type { FC } from "react";
 
-interface IProps {
+type TValueProps = {
   count: number;
-}
+};
 
-const Value: FC<IProps> = ({ count }) => {
+const Value: FC<TValueProps> = ({ count }) => {
   return <h2>{count}</h2>;
 };
 
-export default Value;
+export { Value };
