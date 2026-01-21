@@ -1,10 +1,9 @@
 import type { FC } from "react";
+import { useCounterStore } from "../store";
 
-type TValueProps = {
-  count: number;
-};
+const Value: FC = () => {
+  const count = useCounterStore((state) => state.value);
 
-const Value: FC<TValueProps> = ({ count }) => {
   return <h2>{count}</h2>;
 };
 

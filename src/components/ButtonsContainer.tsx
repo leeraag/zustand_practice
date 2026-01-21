@@ -1,15 +1,14 @@
 import type { FC } from "react";
+import { useCounterStore } from "../store";
 
-interface TButtonsContainerProps {
-  onIncrement: () => void;
-  onDecrement: () => void;
-}
+const ButtonsContainer: FC = () => {
+  const incrementCounter = useCounterStore((state) => state.increment);
+  const decrementCounter = useCounterStore((state) => state.decrement);
 
-const ButtonsContainer: FC<TButtonsContainerProps> = ({ onIncrement, onDecrement }) => {
   return (
     <div className="card">
-      <button onClick={onIncrement}>Увеличить число</button>
-      <button onClick={onDecrement}>Уменьшить число</button>
+      <button onClick={incrementCounter}>Увеличить число</button>
+      <button onClick={decrementCounter}>Уменьшить число</button>
     </div>
   );
 };
