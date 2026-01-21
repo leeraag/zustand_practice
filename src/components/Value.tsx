@@ -1,8 +1,8 @@
 import type { FC } from "react";
-import { useCounterStore } from "../store";
+import { useCount} from "../store";
 
 const Value: FC = () => {
-  const count = useCounterStore((state) => state.value);
+  const count = useCount();
 
   return <h2>{count}</h2>;
 };

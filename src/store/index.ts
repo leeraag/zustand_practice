@@ -1,1 +1,1 @@
-export { useCounterStore } from './useCounterStore';
+export { useCount, incrementCount, decrementCount } from './useCounterStore';

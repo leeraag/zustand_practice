@@ -1,14 +1,11 @@
 import type { FC } from "react";
-import { useCounterStore } from "../store";
+import { incrementCount, decrementCount } from "../store";
 
 const ButtonsContainer: FC = () => {
-  const incrementCounter = useCounterStore((state) => state.increment);
-  const decrementCounter = useCounterStore((state) => state.decrement);
-
   return (
     <div className="card">
-      <button onClick={incrementCounter}>Увеличить число</button>
-      <button onClick={decrementCounter}>Уменьшить число</button>
+      <button onClick={incrementCount()}>Увеличить число</button>
+      <button onClick={decrementCount()}>Уменьшить число</button>
     </div>
   );
 };
