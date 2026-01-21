@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { create, type StateCreator } from 'zustand';
 import { createJSONStorage, devtools, persist } from 'zustand/middleware';
+import { immer } from 'zustand/middleware/immer';
 
 type TTodo = {
   id: number;
@@ -29,8 +30,8 @@ const initialState: IInitialState = {
 
 const todoStore: StateCreator<
   ITodoState,
-  [["zustand/devtools", never], ["zustand/persist", unknown]]
-> = (set, get) => ({
+  [["zustand/immer", never], ["zustand/devtools", never], ["zustand/persist", unknown]]
+> = (set) => ({
   ...initialState,
   fetchTodos: async () => {
     set({ isLoading: true}, false, "fetch-todos")
@@ -46,22 +47,25 @@ const todoStore: StateCreator<
     }
   },
   completeTodo: (id: number) => {
-    set((state) => ({
-      todos: state.todos.map((todo) => 
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo
-      )
-    }),
+    set((state) => {
+      const currentTodo = state.todos.find((todo: { id: number; }) => todo.id === id);
+
+      if (currentTodo) {
+        currentTodo.completed = !currentTodo.completed
+      };
+    },
     false,
     "completeTodo"
     );
   },
   deleteTodo: (id: number) => {
-    // using get equivalent to state
     set(
-      () => {
-        const todos = get().todos;
+      (state) => {
+        const currentIndex = state.todos.findIndex((todo: TTodo) => todo.id === id);
 
-        return { todos: todos.filter((todo) => todo.id !== id)};
+        if (currentIndex !== -1) {
+          state.todos.splice(currentIndex, 1);
+        };
       },
       false,
       "deleteTodo"
@@ -70,12 +74,14 @@ const todoStore: StateCreator<
 });
 
 const useTodoStore = create<ITodoState>()(
-  devtools(
-    persist(todoStore, {
-      name: 'todo-storage',
-      storage: createJSONStorage(() => localStorage),
-      partialize: (state) => ({ todos: state.todos }),
-    }),
+  immer(
+    devtools(
+      persist(todoStore, {
+        name: 'todo-storage',
+        storage: createJSONStorage(() => localStorage),
+        partialize: (state) => ({ todos: state.todos }),
+      }),
+    ),
   ),
 );
 
