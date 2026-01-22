@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import { Value } from "./Value";
+import { Value } from "../Value";
 
 const ValueContainer: FC = () => {
   return (

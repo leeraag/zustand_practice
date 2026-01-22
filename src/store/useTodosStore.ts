@@ -2,13 +2,7 @@ import axios from 'axios';
 import { create, type StateCreator } from 'zustand';
 import { createJSONStorage, devtools, persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
-
-type TTodo = {
-  id: number;
-  todo: string;
-  completed: boolean;
-  userId: number;
-};
+import type { TTodo } from '../types';
 
 interface IActions {
   fetchTodos: () => Promise<void>;
