@@ -1,32 +1,12 @@
 .todos {
-  width: 600px;
+  width: 80%;
   margin: 0 auto;
-  padding: 2rem;
-
-  &__list {
-    list-style: none;
-    padding: 0;
-    color: black;
-  }
-
-  &__item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.5rem 1rem;
-    margin: 0.5rem 0;
-    background: #f5f5f5;
-    border-radius: 4px;
-
-    &_completed {
-      opacity: 0.7;
-    }
-  }
 
   &__text {
     flex-grow: 1;
     text-align: left;
     padding-right: 10px;
+    font-weight: 600;
 
     &_completed {
       text-decoration: line-through;
@@ -37,19 +17,5 @@
   &__actions {
     display: flex;
     gap: 4px;
-
-    & button {
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 1.2rem;
-      margin-left: 0.5rem;
-      padding: 0.2rem;
-
-      & :hover {
-        transform: scale(1.1);
-        border: none;
-      }
-    }
   }
 }

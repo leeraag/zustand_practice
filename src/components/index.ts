@@ -1,5 +1,5 @@
-export { ButtonsContainer } from './ButtonsContainer';
+export { CounterButtons } from './CounterButtons';
+export { Layout } from './Layout';
 export { Logos } from './Logos';
 export { TodoList } from './TodoList';
-export { Value } from './Value';
-export { ValueContainer } from './ValueContainer';
+export { CounterValue } from './CounterValue';
