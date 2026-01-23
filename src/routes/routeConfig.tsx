@@ -1,22 +1,25 @@
 import type { RouteProps } from "react-router-dom";
-import { CounterPage, TodosPage } from "../pages";
+import { CounterPage, PomodoroPage, TodosPage } from "../pages";
 
 enum AppRouters {
     HOME = 'home',
     COUNTER = 'counter',
     TODOS = 'todos',
+    POMODORO = 'pomodoro',
 }
 
 const RouteBasePath: Record<AppRouters, string> = {
     [AppRouters.HOME]: '/',
     [AppRouters.COUNTER]: '/counter',
     [AppRouters.TODOS]: '/todos',
+    [AppRouters.POMODORO]: '/pomodoro',
 };
 
 const RoutePath: Record<AppRouters, string> = {
     [AppRouters.HOME]: RouteBasePath[AppRouters.HOME],
     [AppRouters.COUNTER]: RouteBasePath[AppRouters.COUNTER],
     [AppRouters.TODOS]: RouteBasePath[AppRouters.TODOS],
+    [AppRouters.POMODORO]: RouteBasePath[AppRouters.POMODORO],
 }
 
 export const routeConfig: Record<AppRouters, RouteProps> = {
@@ -31,5 +34,9 @@ export const routeConfig: Record<AppRouters, RouteProps> = {
     [AppRouters.TODOS]: {
         path: RoutePath.todos,
         element: <TodosPage />,
+    },
+    [AppRouters.POMODORO]: {
+        path: RoutePath.pomodoro,
+        element: <PomodoroPage />,
     },
 };
