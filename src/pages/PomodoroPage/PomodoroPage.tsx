@@ -1,7 +1,7 @@
 import { useEffect, type FC } from 'react';
 import { tickTimer, useStatus } from '../../store';
 import { PomodoroControls, PomodoroMode, PomodoroTimer } from '../../components';
-import { Box } from '@mui/material';
+import styles from './PomodoroPage.module.scss';
 
 const PomodoroPage: FC = () => {
   const status = useStatus();
@@ -21,11 +21,12 @@ const PomodoroPage: FC = () => {
 
 
   return (
-    <Box>
+    <div className={styles.container}>
+      <h1>Pomodoro Timer</h1>
       <PomodoroTimer />
       <PomodoroMode />
       <PomodoroControls />
-    </Box>
+    </div>
   );
 };
 

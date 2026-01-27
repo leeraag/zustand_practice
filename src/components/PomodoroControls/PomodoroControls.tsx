@@ -1,8 +1,8 @@
 import type { FC } from "react";
 import { pauseTimer, resetTimer, startTimer, useStatus } from "../../store";
-import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrow';
+import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
 import PauseRoundedIcon from '@mui/icons-material/PauseRounded';
-import RestartAltRoundedIcon from '@mui/icons-material/RestartAltRounded';
+import ReplayRoundedIcon from '@mui/icons-material/ReplayRounded';
 import { Button } from "@mui/material";
 
 const PomodoroControls: FC = () => {
@@ -23,7 +23,7 @@ const PomodoroControls: FC = () => {
 
       {(status === 'running' || status === 'paused') && (
         <Button onClick={resetTimer}>
-          <RestartAltRoundedIcon />
+          <ReplayRoundedIcon />
         </Button>
       )}
     </div>

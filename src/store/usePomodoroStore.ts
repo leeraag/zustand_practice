@@ -20,8 +20,8 @@ interface IActions {
 
 interface IPomodoroState extends IInitialState, IActions {};
 
-const WORK_DURATION = 30;
-const BREAK_DURATION = 15;
+const WORK_DURATION = 25 * 60;
+const BREAK_DURATION = 5 * 60;
 
 const initialState: IInitialState = {
   mode: 'work',

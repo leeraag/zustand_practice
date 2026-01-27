@@ -23,6 +23,7 @@ const PomodoroTimer: FC = () => {
           '& .MuiCircularProgress-circle': {
             strokeLinecap: 'round',
           },
+          color: '#2fd9ff',
         }}
       />
       <Box
